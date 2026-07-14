@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confitería Las Masitas — Masitas Artesanales</title>
+<meta name="description" content="Alfajores, bombones y bocaditos artesanales de Confitería Las Masitas. Armá tu pedido y coordinalo por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><img src="images/logo.jpg" alt="Confitería Las Masitas" class="logo-img"> Las Masitas</a>
+    <nav class="nav-links">
+      <a href="#productos">Productos</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" type="button">
+      🛒 Carrito <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Confitería Las Masitas</span>
+      <h1>Masitas hechas <em>como en casa</em>, todos los días.</h1>
+      <p>Elaboramos alfajores, bombones y bocaditos en pequeños lotes, con baños y rellenos caseros. Armá tu pedido acá abajo y lo coordinamos directo por WhatsApp.</p>
+      <div class="hero-ctas">
+        <a href="#productos" class="btn btn-primary">Ver productos</a>
+        <a href="#proceso" class="btn btn-ghost">Cómo trabajamos</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="frame">
+        <img src="images/bocaditos-cereza.jpg" alt="Bocaditos artesanales con cereza">
+      </div>
+      <div class="hero-badge"><span>Recién<br>horneadas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CINTA TRANSPORTADORA (elemento distintivo) -->
+<div class="belt-section" aria-hidden="true">
+  <div class="belt-track" id="beltTrack"></div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="wrap">
+    <div class="feature-card">
+      <span class="feature-num">Hecho a mano</span>
+      <h3>100% artesanal</h3>
+      <p>Cada masita se arma, rellena y baña a mano, en lotes chicos, todas las semanas.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-num">Por pedido</span>
+      <h3>Recién horneadas</h3>
+      <p>No tenemos stock frío guardado: preparamos según los pedidos de la semana.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-num">Sin vueltas</span>
+      <h3>Pedís por WhatsApp</h3>
+      <p>Armá tu pedido en la página y confirmamos cantidades, fecha y entrega por chat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <div class="wrap">
+    <div class="proceso-photo">
+      <img src="images/proceso-artesanal.jpg" alt="Masitas rellenas con dulce, recién armadas">
+    </div>
+    <div class="proceso-text">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2>De la masa a la bandeja, sin apuro.</h2>
+      <p>Amasamos, rellenamos y horneamos en tandas chicas para que cada masita salga pareja. Los baños y decoraciones se hacen a mano, bandeja por bandeja.</p>
+      <ul class="proceso-list">
+        <li>Ingredientes simples: manteca, dulce de leche, chocolate real.</li>
+        <li>Producción semanal, según los pedidos confirmados.</li>
+        <li>Retiro o entrega a coordinar por WhatsApp.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="productos" id="productos">
+  <div class="wrap">
+    <div class="productos-head">
+      <span class="eyebrow">Catálogo</span>
+      <h2>Elegí tus masitas</h2>
+      <p>Precios de referencia por unidad. Sumá al carrito y ajustá cantidades antes de enviar el pedido.</p>
+    </div>
+    <div class="grid-productos" id="gridProductos"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contacto">
+  <div class="wrap">
+    <div>
+      <h4>Confitería Las Masitas</h4>
+      <p>Masitas artesanales hechas en pequeños lotes. Pedidos con al menos 24-48hs de anticipación.</p>
+      <a class="whatsapp-inline" href="https://wa.me/5491136916086" target="_blank" rel="noopener">💬 Escribinos por WhatsApp</a>
+    </div>
+    <div>
+      <h4>Horarios</h4>
+      <ul>
+        <li>Lunes a viernes: 9 a 18hs</li>
+        <li>Sábados: 9 a 13hs</li>
+        <li>Domingos: cerrado</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li>WhatsApp: +54 9 11 3691-6086</li>
+        <li>Zona de entrega: a confirmar</li>
+        <li>Retiro en fábrica: a confirmar</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom wrap">
+    © 2026 Confitería Las Masitas — Masitas artesanales.
+  </div>
+</footer>
+
+<!-- CARRITO FLOTANTE -->
+<button class="float-cart" id="floatCart" type="button">
+  🛒 <span id="floatCartCount">0</span> — Ver pedido
+</button>
+
+<!-- DRAWER CARRITO -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Tu pedido</h3>
+    <button class="close-btn" id="closeDrawer" type="button" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row">
+      <span>Subtotal</span>
+      <span id="subtotalValue">$0</span>
+    </div>
+    <button class="wa-btn" id="waCheckout" type="button" disabled>
+      💬 Finalizar pedido por WhatsApp
+    </button>
+    <p class="hint">Se abre WhatsApp con el detalle del pedido cargado. Vos completás nombre y entrega.</p>
+  </div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>

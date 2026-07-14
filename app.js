@@ -1,0 +1,217 @@
+// ============================================
+// LA FÁBRICA — carrito + pedido por WhatsApp
+// ============================================
+
+const WHATSAPP_NUMBER = "5491136916086";
+
+const PRODUCTS = [
+  {
+    id: "alfajores-maicena",
+    name: "Alfajores de Maicena",
+    desc: "Rellenos de dulce de leche, bañados en coco rallado.",
+    price: 450,
+    tag: "Clásico",
+    img: "alfajores-maicena.jpg"
+  },
+  {
+    id: "bombones-chocolate",
+    name: "Bombones Bañados en Chocolate",
+    desc: "Baño de chocolate y crocante de maní por encima.",
+    price: 400,
+    tag: "Favorito",
+    img: "bombones-chocolate.jpg"
+  },
+  {
+    id: "merengues-banados",
+    name: "Merengues Bañados",
+    desc: "Merengue crocante bañado con baño repostero y hilo de chocolate.",
+    price: 380,
+    tag: "Liviano",
+    img: "merengues-banados.jpg"
+  },
+  {
+    id: "bocaditos-mani",
+    name: "Bocaditos con Maní",
+    desc: "Bañados en baño blanco, con crocante de maní tostado.",
+    price: 420,
+    tag: "Crocante",
+    img: "bocaditos-mani.jpg"
+  },
+  {
+    id: "bocaditos-cereza",
+    name: "Bocaditos con Cereza",
+    desc: "Rellenos, bañados y coronados con cereza al marrasquino.",
+    price: 430,
+    tag: "Especial",
+    img: "bocaditos-cereza.jpg"
+  },
+  {
+    id: "rosquitas-banadas",
+    name: "Rosquitas Bañadas",
+    desc: "Mitad chocolate, mitad glasé, con hilo decorativo.",
+    price: 400,
+    tag: "Nuevo",
+    img: "rosquitas-banadas.jpg"
+  }
+];
+
+let cart = {}; // { productId: qty }
+
+function money(n){
+  return "$" + n.toLocaleString("es-AR");
+}
+
+function renderProducts(){
+  const grid = document.getElementById("gridProductos");
+  grid.innerHTML = PRODUCTS.map(p => `
+    <article class="card-prod" data-id="${p.id}">
+      <div class="ph">
+        <span class="tag">${p.tag}</span>
+        <img src="images/${p.img}" alt="${p.name}" loading="lazy">
+      </div>
+      <div class="info">
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="row-bottom">
+          <span class="price">${money(p.price)}</span>
+          <div class="stepper">
+            <button type="button" data-action="minus" data-id="${p.id}" aria-label="Restar">−</button>
+            <span id="qty-${p.id}">1</span>
+            <button type="button" data-action="plus" data-id="${p.id}" aria-label="Sumar">+</button>
+          </div>
+        </div>
+        <button type="button" class="add-btn" data-action="add" data-id="${p.id}">Agregar al carrito</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function stepQty(id, delta){
+  const el = document.getElementById(`qty-${id}`);
+  let val = parseInt(el.textContent, 10) + delta;
+  if (val < 1) val = 1;
+  if (val > 50) val = 50;
+  el.textContent = val;
+}
+
+function addToCart(id, btn){
+  const qtyEl = document.getElementById(`qty-${id}`);
+  const qty = parseInt(qtyEl.textContent, 10);
+  cart[id] = (cart[id] || 0) + qty;
+  qtyEl.textContent = "1";
+  updateCartUI();
+  if (btn){
+    btn.textContent = "Agregado ✓";
+    btn.classList.add("added");
+    setTimeout(() => {
+      btn.textContent = "Agregar al carrito";
+      btn.classList.remove("added");
+    }, 900);
+  }
+}
+
+function removeFromCart(id){
+  delete cart[id];
+  updateCartUI();
+}
+
+function cartCount(){
+  return Object.values(cart).reduce((a,b) => a+b, 0);
+}
+
+function cartSubtotal(){
+  return Object.entries(cart).reduce((sum, [id, qty]) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    return sum + (p ? p.price * qty : 0);
+  }, 0);
+}
+
+function updateCartUI(){
+  const count = cartCount();
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("floatCartCount").textContent = count;
+  document.getElementById("floatCart").classList.toggle("show", count > 0);
+
+  const body = document.getElementById("drawerBody");
+  const entries = Object.entries(cart);
+
+  if (entries.length === 0){
+    body.innerHTML = `<p class="cart-empty">Todavía no agregaste masitas.<br>Elegí algo rico del catálogo 🧁</p>`;
+  } else {
+    body.innerHTML = entries.map(([id, qty]) => {
+      const p = PRODUCTS.find(x => x.id === id);
+      return `
+        <div class="cart-item">
+          <img src="images/${p.img}" alt="${p.name}">
+          <div class="ci-info">
+            <h4>${p.name}</h4>
+            <p class="ci-price">${qty} x ${money(p.price)} = ${money(qty*p.price)}</p>
+            <button type="button" class="remove" data-action="remove" data-id="${id}">Quitar</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const subtotal = cartSubtotal();
+  document.getElementById("subtotalValue").textContent = money(subtotal);
+  document.getElementById("waCheckout").disabled = subtotal === 0;
+}
+
+function buildWhatsAppMessage(){
+  const entries = Object.entries(cart);
+  let msg = "¡Hola! Quiero hacer un pedido en Confitería Las Masitas:\n\n";
+  entries.forEach(([id, qty]) => {
+    const p = PRODUCTS.find(x => x.id === id);
+    msg += `• ${qty}x ${p.name} — ${money(qty*p.price)}\n`;
+  });
+  msg += `\nTotal: ${money(cartSubtotal())}\n\n`;
+  msg += "Nombre: \nRetiro o entrega: \nFecha estimada: ";
+  return msg;
+}
+
+function sendToWhatsApp(){
+  if (cartCount() === 0) return;
+  const text = encodeURIComponent(buildWhatsAppMessage());
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+  window.open(url, "_blank");
+}
+
+function openDrawer(){
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("overlay").classList.add("open");
+}
+function closeDrawer(){
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("overlay").classList.remove("open");
+}
+
+function renderBelt(){
+  const track = document.getElementById("beltTrack");
+  const imgs = PRODUCTS.map(p => p.img).concat(PRODUCTS.map(p => p.img)); // duplicate for seamless loop
+  track.innerHTML = imgs.map(img => `
+    <div class="belt-item"><img src="images/${img}" alt="" loading="lazy"></div>
+  `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderProducts();
+  renderBelt();
+  updateCartUI();
+
+  document.body.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    const { action, id } = btn.dataset;
+    if (action === "plus") stepQty(id, 1);
+    if (action === "minus") stepQty(id, -1);
+    if (action === "add") addToCart(id, btn);
+    if (action === "remove") removeFromCart(id);
+  });
+
+  document.getElementById("cartBtn").addEventListener("click", openDrawer);
+  document.getElementById("floatCart").addEventListener("click", openDrawer);
+  document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
+  document.getElementById("overlay").addEventListener("click", closeDrawer);
+  document.getElementById("waCheckout").addEventListener("click", sendToWhatsApp);
+});
