@@ -35,8 +35,8 @@ body{
   color:var(--ink);
   background:var(--cream);
   -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
 }
+body.no-scroll{overflow:hidden;}
 img{max-width:100%;display:block;}
 h1,h2,h3{font-family:var(--font-display);margin:0;color:var(--ink);}
 p{margin:0;line-height:1.55;}
@@ -190,6 +190,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
   position:relative;
   border-top:4px solid var(--ink);
   border-bottom:4px solid var(--ink);
+  overflow:hidden;
+  max-width:100vw;
 }
 .belt-section::before,
 .belt-section::after{
@@ -344,7 +346,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .overlay.open{opacity:1;pointer-events:auto;}
 
 .drawer{
-  position:fixed;top:0;right:0;height:100%;width:min(420px,92vw);
+  position:fixed;top:0;right:0;
+  height:100vh;height:100dvh;
+  width:min(420px,92vw);
   background:var(--cream);z-index:90;
   box-shadow:-20px 0 50px -20px rgba(0,0,0,.4);
   transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);
@@ -369,7 +373,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .cart-item .ci-price{font-size:.82rem;color:var(--ink-soft);}
 .cart-item .remove{font-size:.78rem;color:var(--caramel-dark);font-weight:700;margin-top:4px;}
 .drawer-foot{
-  padding:20px 24px 26px;border-top:1px solid var(--line);background:var(--white);
+  padding:20px 24px calc(26px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:var(--white);
+  flex:none;
 }
 .subtotal-row{
   display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;
@@ -387,7 +393,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
 .hint{font-size:.76rem;color:var(--ink-soft);text-align:center;margin-top:10px;}
 
 .float-cart{
-  position:fixed;bottom:22px;right:22px;z-index:70;
+  position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:22px;z-index:70;
   background:var(--celeste-deep);color:#fff;
   padding:14px 20px;border-radius:999px;font-weight:700;font-size:.9rem;
   display:none;align-items:center;gap:10px;
@@ -410,4 +416,49 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;}
   .grid-productos{grid-template-columns:1fr;}
   .belt-item{width:110px;height:110px;}
   .hero{padding-top:26px;}
+  .stepper button{width:40px;height:40px;font-size:1.2rem;}
+  .stepper span{min-width:28px;font-size:1rem;}
+}
+
+/* ---------- TOAST (confirmación al agregar) ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));
+  transform:translateX(-50%) translateY(16px);
+  background:var(--ink);color:#fff;
+  padding:12px 22px;border-radius:999px;
+  font-size:.86rem;font-weight:700;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+  z-index:120;box-shadow:0 14px 30px -14px rgba(0,0,0,.5);
+  white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.pulse{animation:pulseCount .45s ease;}
+@keyframes pulseCount{
+  0%{transform:scale(1);}
+  40%{transform:scale(1.5);}
+  100%{transform:scale(1);}
+}
+
+/* ---------- LOGO — animación tipo pelota ---------- */
+.logo-img{cursor:pointer;}
+.logo-clone{
+  position:fixed;border-radius:50%;object-fit:cover;
+  border:2px solid var(--celeste-deep);
+  pointer-events:none;z-index:200;margin:0;
+}
+@keyframes logoBounce{
+  0%  {transform:translate(0,0) scale(1) rotate(0deg);}
+  8%  {transform:translate(10px,-150px) scale(2.3) rotate(12deg);}
+  20% {transform:translate(65px,25px) scale(2) rotate(-14deg);}
+  32% {transform:translate(105px,-95px) scale(1.75) rotate(18deg);}
+  46% {transform:translate(45px,20px) scale(1.5) rotate(-12deg);}
+  60% {transform:translate(-45px,-65px) scale(1.3) rotate(10deg);}
+  74% {transform:translate(-15px,14px) scale(1.15) rotate(-6deg);}
+  86% {transform:translate(8px,-8px) scale(1.05) rotate(3deg);}
+  100%{transform:translate(0,0) scale(1) rotate(0deg);}
+}
+.bounce-play{
+  animation:logoBounce 1.7s cubic-bezier(.34,1.56,.64,1) both;
 }

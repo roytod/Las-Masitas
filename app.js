@@ -22,28 +22,28 @@ const PRODUCTS = [
     img: "bombones-chocolate.jpg"
   },
   {
-    id: "merengues-banados",
-    name: "Merengues Bañados",
-    desc: "Merengue crocante bañado con baño repostero y hilo de chocolate.",
-    price: 380,
-    tag: "Liviano",
-    img: "merengues-banados.jpg"
+    id: "conitos-chocolate-blanco",
+    name: "Conitos Bañados en Chocolate Blanco",
+    desc: "Masita rellena de dulce de leche, bañada en glasé blanco con hilos de chocolate.",
+    price: 400,
+    tag: "Especial",
+    img: "conitos-chocolate-blanco.jpg"
   },
   {
     id: "bocaditos-mani",
     name: "Bocaditos con Maní",
-    desc: "Bañados en baño blanco, con crocante de maní tostado.",
+    desc: "Bañados en chocolate, con hilo de baño blanco y crocante de maní tostado.",
     price: 420,
     tag: "Crocante",
     img: "bocaditos-mani.jpg"
   },
   {
-    id: "bocaditos-cereza",
-    name: "Bocaditos con Cereza",
-    desc: "Rellenos, bañados y coronados con cereza al marrasquino.",
+    id: "bocaditos-frambuesa",
+    name: "Bocaditos de Dulce de Leche y Frambuesa",
+    desc: "Dos masitas unidas con relleno de dulce de leche, bañadas en glasé blanco y coronadas con pasta de frambuesa.",
     price: 430,
     tag: "Especial",
-    img: "bocaditos-cereza.jpg"
+    img: "bocaditos-frambuesa.jpg"
   },
   {
     id: "rosquitas-banadas",
@@ -52,6 +52,22 @@ const PRODUCTS = [
     price: 400,
     tag: "Nuevo",
     img: "rosquitas-banadas.jpg"
+  },
+  {
+    id: "canoncitos-dulce-de-leche",
+    name: "Canoncitos de Dulce de Leche",
+    desc: "Canutillos crocantes rellenos de dulce de leche, espolvoreados con azúcar impalpable.",
+    price: 420,
+    tag: "Nuevo",
+    img: "canoncitos-dulce-de-leche.jpg"
+  },
+  {
+    id: "trenzas-hojaldre-coco",
+    name: "Trenzas Hojaldradas con Coco",
+    desc: "Tiritas de masa hojaldrada trenzadas, glaseadas y espolvoreadas con coco y maní.",
+    price: 400,
+    tag: "Nuevo",
+    img: "trenzas-hojaldre-coco.jpg"
   }
 ];
 
@@ -97,9 +113,11 @@ function stepQty(id, delta){
 function addToCart(id, btn){
   const qtyEl = document.getElementById(`qty-${id}`);
   const qty = parseInt(qtyEl.textContent, 10);
+  const product = PRODUCTS.find(x => x.id === id);
   cart[id] = (cart[id] || 0) + qty;
   qtyEl.textContent = "1";
   updateCartUI();
+  showToast(`✓ Agregaste ${qty} x ${product.name}`);
   if (btn){
     btn.textContent = "Agregado ✓";
     btn.classList.add("added");
@@ -108,6 +126,15 @@ function addToCart(id, btn){
       btn.classList.remove("added");
     }, 900);
   }
+}
+
+let toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
 }
 
 function removeFromCart(id){
@@ -128,8 +155,12 @@ function cartSubtotal(){
 
 function updateCartUI(){
   const count = cartCount();
-  document.getElementById("cartCount").textContent = count;
-  document.getElementById("floatCartCount").textContent = count;
+  const cartCountEl = document.getElementById("cartCount");
+  const floatCountEl = document.getElementById("floatCartCount");
+  cartCountEl.textContent = count;
+  floatCountEl.textContent = count;
+  cartCountEl.classList.remove("pulse"); void cartCountEl.offsetWidth; cartCountEl.classList.add("pulse");
+  floatCountEl.classList.remove("pulse"); void floatCountEl.offsetWidth; floatCountEl.classList.add("pulse");
   document.getElementById("floatCart").classList.toggle("show", count > 0);
 
   const body = document.getElementById("drawerBody");
@@ -180,10 +211,12 @@ function sendToWhatsApp(){
 function openDrawer(){
   document.getElementById("drawer").classList.add("open");
   document.getElementById("overlay").classList.add("open");
+  document.body.classList.add("no-scroll");
 }
 function closeDrawer(){
   document.getElementById("drawer").classList.remove("open");
   document.getElementById("overlay").classList.remove("open");
+  document.body.classList.remove("no-scroll");
 }
 
 function renderBelt(){
@@ -192,6 +225,31 @@ function renderBelt(){
   track.innerHTML = imgs.map(img => `
     <div class="belt-item"><img src="images/${img}" alt="" loading="lazy"></div>
   `).join("");
+}
+
+function playLogoBounce(){
+  const logo = document.getElementById("logoImg");
+  if (!logo || logo.dataset.bouncing === "1") return; // evita re-disparar mientras anima
+  logo.dataset.bouncing = "1";
+
+  const rect = logo.getBoundingClientRect();
+  const clone = logo.cloneNode(true);
+  clone.removeAttribute("id");
+  clone.classList.add("logo-clone");
+  clone.style.left = rect.left + "px";
+  clone.style.top = rect.top + "px";
+  clone.style.width = rect.width + "px";
+  clone.style.height = rect.height + "px";
+
+  logo.style.visibility = "hidden";
+  document.body.appendChild(clone);
+  clone.classList.add("bounce-play");
+
+  clone.addEventListener("animationend", () => {
+    clone.remove();
+    logo.style.visibility = "visible";
+    logo.dataset.bouncing = "0";
+  }, { once: true });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -214,4 +272,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
   document.getElementById("overlay").addEventListener("click", closeDrawer);
   document.getElementById("waCheckout").addEventListener("click", sendToWhatsApp);
+
+  document.getElementById("logoImg").addEventListener("click", (e) => {
+    e.preventDefault();
+    playLogoBounce();
+  });
 });
