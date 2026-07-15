@@ -9,7 +9,7 @@ const PRODUCTS = [
     id: "alfajores-maicena",
     name: "Alfajores de Maicena",
     desc: "Rellenos de dulce de leche, bañados en coco rallado.",
-    price: 450,
+    price: 3200,
     tag: "Clásico",
     img: "alfajores-maicena.jpg"
   },
@@ -17,7 +17,7 @@ const PRODUCTS = [
     id: "bombones-chocolate",
     name: "Bombones Bañados en Chocolate",
     desc: "Baño de chocolate y crocante de maní por encima.",
-    price: 400,
+    price: 3200,
     tag: "Favorito",
     img: "bombones-chocolate.jpg"
   },
@@ -25,7 +25,7 @@ const PRODUCTS = [
     id: "conitos-chocolate-blanco",
     name: "Conitos Bañados en Chocolate Blanco",
     desc: "Masita rellena de dulce de leche, bañada en glasé blanco con hilos de chocolate.",
-    price: 400,
+    price: 3200,
     tag: "Especial",
     img: "conitos-chocolate-blanco.jpg"
   },
@@ -33,7 +33,7 @@ const PRODUCTS = [
     id: "bocaditos-mani",
     name: "Bocaditos con Maní",
     desc: "Bañados en chocolate, con hilo de baño blanco y crocante de maní tostado.",
-    price: 420,
+    price: 3200,
     tag: "Crocante",
     img: "bocaditos-mani.jpg"
   },
@@ -41,7 +41,7 @@ const PRODUCTS = [
     id: "bocaditos-frambuesa",
     name: "Bocaditos de Dulce de Leche y Frambuesa",
     desc: "Dos masitas unidas con relleno de dulce de leche, bañadas en glasé blanco y coronadas con pasta de frambuesa.",
-    price: 430,
+    price: 3200,
     tag: "Especial",
     img: "bocaditos-frambuesa.jpg"
   },
@@ -49,7 +49,7 @@ const PRODUCTS = [
     id: "rosquitas-banadas",
     name: "Rosquitas Bañadas",
     desc: "Mitad chocolate, mitad glasé, con hilo decorativo.",
-    price: 400,
+    price: 3200,
     tag: "Nuevo",
     img: "rosquitas-banadas.jpg"
   },
@@ -57,7 +57,7 @@ const PRODUCTS = [
     id: "canoncitos-dulce-de-leche",
     name: "Canoncitos de Dulce de Leche",
     desc: "Canutillos crocantes rellenos de dulce de leche, espolvoreados con azúcar impalpable.",
-    price: 420,
+    price: 3200,
     tag: "Nuevo",
     img: "canoncitos-dulce-de-leche.jpg"
   },
@@ -65,7 +65,7 @@ const PRODUCTS = [
     id: "trenzas-hojaldre-coco",
     name: "Trenzas Hojaldradas con Coco",
     desc: "Tiritas de masa hojaldrada trenzadas, glaseadas y espolvoreadas con coco y maní.",
-    price: 400,
+    price: 3200,
     tag: "Nuevo",
     img: "trenzas-hojaldre-coco.jpg"
   }
